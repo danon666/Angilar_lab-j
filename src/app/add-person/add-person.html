@@ -1,0 +1,25 @@
+<h2>Add person</h2>
+
+<div class="form">
+  <label for="firstName">First name</label>
+  <input id="firstName" name="firstName" type="text" [(ngModel)]="person.firstName">
+
+  <label for="lastName">Last name</label>
+  <input id="lastName" name="lastName" type="text" [(ngModel)]="person.lastName">
+
+  <label for="age">Age</label>
+  <input id="age" name="age" type="number" [(ngModel)]="person.age">
+
+  <h3>Address</h3>
+
+  <label for="city">City</label>
+  <input id="city" name="city" type="text" [(ngModel)]="person.address.city">
+
+  <label for="street">Street</label>
+  <input id="street" name="street" type="text" [(ngModel)]="person.address.street">
+
+  <label for="postCode">Post code</label>
+  <input id="postCode" name="postCode" type="text" [(ngModel)]="person.address.postCode">
+
+  <button type="button" (click)="save()">Save</button>
+</div>

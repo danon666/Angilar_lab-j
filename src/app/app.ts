@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import {Random} from './random/random';
 import {List} from './list/list';
 import {max} from 'rxjs';
+import {FormsModule} from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Random, List],
+  imports: [FormsModule,RouterOutlet, Random, List],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

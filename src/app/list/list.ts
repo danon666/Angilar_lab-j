@@ -1,31 +1,26 @@
 import {Component, OnInit} from '@angular/core';
 import { FormsModule } from "@angular/forms";
+import {Person} from '../person';
+import {PersonLs} from '../person-ls';
+import {RouterLink} from '@angular/router';
 @Component({
   selector: 'app-list',
-  imports: [FormsModule],
+  imports: [RouterLink],
   templateUrl: './list.html',
   styleUrl: './list.css',
 })
 export class List implements OnInit{
 
-    elements: string[];
-    inputText: string;
+    people!: Person[];
+    constructor(private personLsService: PersonLs) {
 
-    constructor() {
-      this.inputText = '';
-      this.elements = [];
     }
     ngOnInit(): void {
+      this.people = this.personLsService.getAll();
     }
 
-    inputToArray(): void {
-      this.elements.push(this.inputText);
-      this.inputText = '';
-    }
-
-    remove(index:number):void {
-      this.elements.splice(index,1);
-      console.log("remove" + index)
-    }
-
+  delete(index: number): void {
+    this.personLsService.deletePerson(index);
+    this.people = this.personLsService.getAll();
+  }
 }

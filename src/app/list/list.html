@@ -1,15 +1,13 @@
-<div id="frame">
-  <div>List component</div>
-  <div>
-    <input type="text" [(ngModel)]="inputText">
-    <button (click)="inputToArray()">Dodaj</button>
-  </div>
-  <ul>
-    @for (el of elements; track el; let i = $index){
-      <li>
-        {{el}}
-        <a href="#" (click)="remove(i)">usuń</a>
-      </li>
-    }
-  </ul>
-</div>
+<p>
+  <a class="btn" routerLink="/add">+ Add person</a>
+</p>
+<ul>
+  @for (person of people; track $index) {
+    <li>
+      <a [routerLink]="['/details', $index]">
+        {{ person.firstName }} {{ person.lastName }} ({{ $index }})
+      </a>
+      <button type="button" class="danger" (click)="delete($index)">Delete</button>
+    </li>
+  }
+</ul>
